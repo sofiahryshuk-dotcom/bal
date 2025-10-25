@@ -4,6 +4,8 @@ import sys
 import random
 from sprites.Ball import *
 
+
+
 pygame.init()
 WIDTH = 640
 HEIGHT = 480
