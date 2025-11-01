@@ -4,7 +4,10 @@ STATE_IDLE = 'idle'
 STATE_ARMED = 'armed'
 STATE_DISARMED = 'disarmed'
 
-class SimpleButton():
+class SimpleButton(pygame.sprite.Sprite):
+    STATE_IDLE = 'idle'
+    STATE_ARMED = 'armed'
+    STATE_DISARMED = 'disarmed'
     def __init__(self, window, loc, up, down):
         self.window = window
         self.loc = loc
@@ -29,8 +32,22 @@ class SimpleButton():
         elif self.state == SimpleButton.STATE_ARMED:
             if eventObj.type == MOUSEBUTTONUP and eventPointInButtonRect:
                 self.state = SimpleButton.STATE_IDLE
-                return True  # был щелчок!
+                return True
         if eventObj.type == MOUSEMOTION and not eventPointInButtonRect:
             self.state = SimpleButton.STATE_DISARMED
+
+
+        elif self.state == SimpleButton.STATE_DISARMED:
+            if eventPointInButtonRect:
+              self.state = SimpleButton.STATE_ARMED
+            elif eventObj.type == MOUSEBUTTONUP:
+              self.state = SimpleButton.STATE_IDLE
+        return False
+
+    def draw(self):
+      if self.state == SimpleButton.STATE_ARMED:
+       self.window.blit(self.surfaceDown, self.loc)
+      else:  # IDLE или DISARMED
+       self.window.blit(self.surfaceUp, self.loc)
 
 

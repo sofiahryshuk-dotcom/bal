@@ -3,6 +3,7 @@ import os
 import sys
 import random
 from sprites.Ball import *
+from sprites.button import *
 
 
 
@@ -13,6 +14,7 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 FPS = 60
 clock = pygame.time.Clock()
 N_BALLS=3
+
 
 
 
