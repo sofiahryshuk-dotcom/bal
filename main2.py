@@ -27,7 +27,7 @@ while ingame:
     if button.handleEvent(event):
         print('Кнопка была нажата')
 
-    screen.fill('pink')
+    screen.fill('purple')
     button.draw()
     clock.tick(FPS)
     pygame.display.update()
